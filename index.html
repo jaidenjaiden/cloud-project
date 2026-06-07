@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ======================== LANDING PAGE ======================== -->
+<div id="page-landing" class="page active">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>Student Registration System</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="showPage('page-login')">Login</button>
+      <button class="btn-primary" onclick="showPage('page-register')">Register</button>
+    </div>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1>Welcome to the <span class="highlight">Student Registration System</span></h1>
+      <p>A simple, secure and cloud-based platform for student registration and management.</p>
+      <div class="hero-btns">
+        <button class="btn-primary large" onclick="showPage('page-register')">Get Started</button>
+        <button class="btn-outline large">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-illustration">
+      <div class="illus-card">
+        <div class="illus-avatar">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="illus-lines">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="illus-deco plant"><i class="fas fa-leaf"></i></div>
+        <div class="illus-deco laptop"><i class="fas fa-laptop"></i></div>
+        <div class="illus-deco books"><i class="fas fa-book-open"></i></div>
+      </div>
+    </div>
+  </main>
+
+  <section class="features-strip">
+    <div class="feature-card">
+      <div class="feat-icon blue"><i class="fas fa-shield-alt"></i></div>
+      <h3>Secure Authentication</h3>
+      <p>Users are securely registered and authenticated using Firebase Authentication.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon blue"><i class="fas fa-cloud"></i></div>
+      <h3>Cloud Database</h3>
+      <p>All student data is stored securely in Firestore Cloud Database.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon blue"><i class="fas fa-globe"></i></div>
+      <h3>Accessible Anywhere</h3>
+      <p>Access the system from anywhere at any time on any device.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================== REGISTER PAGE ======================== -->
+<div id="page-register" class="page">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>Student Registration System</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-landing')">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="showPage('page-login')">Login</button>
+      <button class="btn-primary">Register</button>
+    </div>
+    <button class="hamburger"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Create an Account</h2>
+      <p class="auth-sub">Fill in the form below to register.</p>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-user"></i></span>
+        <input type="text" placeholder="Full Name"/>
+      </div>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+        <input type="email" placeholder="Email Address"/>
+      </div>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-lock"></i></span>
+        <input type="password" placeholder="Password"/>
+      </div>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-lock"></i></span>
+        <input type="password" placeholder="Confirm Password"/>
+      </div>
+      <button class="btn-primary full" onclick="showPage('page-dashboard')">Register</button>
+      <p class="auth-footer">Already have an account? <a href="#" onclick="showPage('page-login')">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== LOGIN PAGE ======================== -->
+<div id="page-login" class="page">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>Student Registration System</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('page-landing')">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-outline">Login</button>
+      <button class="btn-primary" onclick="showPage('page-register')">Register</button>
+    </div>
+    <button class="hamburger"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <div class="auth-page">
+    <div class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="auth-sub">Login to your account.</p>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-envelope"></i></span>
+        <input type="email" placeholder="Email Address"/>
+      </div>
+      <div class="form-group">
+        <span class="input-icon"><i class="fas fa-lock"></i></span>
+        <input type="password" placeholder="Password"/>
+      </div>
+      <div class="login-opts">
+        <label class="remember">
+          <input type="checkbox"/> Remember me
+        </label>
+        <a href="#" class="forgot">Forgot Password?</a>
+      </div>
+      <button class="btn-primary full" onclick="showPage('page-dashboard')">Login</button>
+      <p class="auth-footer">Don't have an account? <a href="#" onclick="showPage('page-register')">Register</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== DASHBOARD ======================== -->
+<div id="page-dashboard" class="page app-page">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>SRS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="setActive(this); showDashContent('dash-home')">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" onclick="setActive(this); showPage('page-profile')">
+        <i class="fas fa-user"></i><span>My Profile</span>
+      </a>
+      <a href="#" class="nav-item" onclick="setActive(this); showPage('page-registrations')">
+        <i class="fas fa-file-alt"></i><span>My Registrations</span>
+      </a>
+      <a href="#" class="nav-item" onclick="setActive(this)">
+        <i class="fas fa-bullhorn"></i><span>Announcements</span>
+      </a>
+      <a href="#" class="nav-item" onclick="setActive(this)">
+        <i class="fas fa-cog"></i><span>Settings</span>
+      </a>
+      <a href="#" class="nav-item logout" onclick="showPage('page-landing')">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-header">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="header-right">
+        <button class="notif-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+        <div class="user-badge">
+          <div class="user-avatar"><i class="fas fa-user"></i></div>
+          <span>John Doe</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <h2 class="page-title">Dashboard</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-user-graduate"></i></div>
+          <div class="stat-info">
+            <div class="stat-num">1</div>
+            <div class="stat-label">My Registrations</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon teal"><i class="fas fa-bullhorn"></i></div>
+          <div class="stat-info">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Announcements</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fas fa-calendar"></i></div>
+          <div class="stat-info">
+            <div class="stat-num">2024/2025</div>
+            <div class="stat-label">Academic Year</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info">
+            <div class="stat-num">Active</div>
+            <div class="stat-label">Status</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-section">
+          <div class="section-header">
+            <h3>Latest Announcements</h3>
+            <a href="#" class="view-all">View All</a>
+          </div>
+          <div class="announcement-list">
+            <div class="announcement-item">
+              <div class="ann-icon"><i class="fas fa-user-graduate"></i></div>
+              <div class="ann-body">
+                <strong>New Semester Registration</strong>
+                <p>Registration for second semester is now open.</p>
+              </div>
+              <span class="ann-date">May 10, 2024</span>
+            </div>
+            <div class="announcement-item">
+              <div class="ann-icon"><i class="fas fa-school"></i></div>
+              <div class="ann-body">
+                <strong>School Resumption</strong>
+                <p>School will resume on June 3rd, 2024.</p>
+              </div>
+              <span class="ann-date">May 8, 2024</span>
+            </div>
+            <div class="announcement-item">
+              <div class="ann-icon"><i class="fas fa-calendar-alt"></i></div>
+              <div class="ann-body">
+                <strong>Academic Calendar Update</strong>
+                <p>Updated academic calendar for 2024/2025.</p>
+              </div>
+              <span class="ann-date">May 5, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <div class="section-header"><h3>Quick Links</h3></div>
+          <div class="quick-links">
+            <a href="#" class="quick-link" onclick="showPage('page-profile')">
+              <i class="fas fa-user-edit"></i> Update Profile
+            </a>
+            <a href="#" class="quick-link" onclick="showPage('page-registrations')">
+              <i class="fas fa-file-alt"></i> My Registrations
+            </a>
+            <a href="#" class="quick-link">
+              <i class="fas fa-key"></i> Change Password
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PROFILE PAGE ======================== -->
+<div id="page-profile" class="page app-page">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>SRS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item" onclick="showPage('page-dashboard')"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="#" class="nav-item active"><i class="fas fa-user"></i><span>My Profile</span></a>
+      <a href="#" class="nav-item" onclick="showPage('page-registrations')"><i class="fas fa-file-alt"></i><span>My Registrations</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+      <a href="#" class="nav-item logout" onclick="showPage('page-landing')"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-header">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="header-right">
+        <button class="notif-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+        <div class="user-badge">
+          <div class="user-avatar"><i class="fas fa-user"></i></div>
+          <span>John Doe</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <h2 class="page-title">My Profile</h2>
+      <div class="profile-layout">
+        <div class="profile-photo-card">
+          <div class="profile-avatar">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <button class="btn-outline small">Change Photo</button>
+        </div>
+        <div class="profile-details">
+          <div class="detail-row"><span class="detail-label">Full Name</span><span class="detail-value">John Doe</span></div>
+          <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">john.doe@example.com</span></div>
+          <div class="detail-row"><span class="detail-label">Student ID</span><span class="detail-value">SRS2024001</span></div>
+          <div class="detail-row"><span class="detail-label">Department</span><span class="detail-value">Computer Science</span></div>
+          <div class="detail-row"><span class="detail-label">Level</span><span class="detail-value">200 Level</span></div>
+          <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value">+234 800 123 4567</span></div>
+          <div class="detail-row"><span class="detail-label">Address</span><span class="detail-value">123 University Road, Knowledge City.</span></div>
+          <div class="detail-row"><span class="detail-label">Registered On</span><span class="detail-value">May 10, 2024</span></div>
+          <button class="btn-primary full" style="margin-top:1.5rem">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== REGISTRATIONS PAGE ======================== -->
+<div id="page-registrations" class="page app-page">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+      <span>SRS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item" onclick="showPage('page-dashboard')"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+      <a href="#" class="nav-item" onclick="showPage('page-profile')"><i class="fas fa-user"></i><span>My Profile</span></a>
+      <a href="#" class="nav-item active"><i class="fas fa-file-alt"></i><span>My Registrations</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-bullhorn"></i><span>Announcements</span></a>
+      <a href="#" class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+      <a href="#" class="nav-item logout" onclick="showPage('page-landing')"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-header">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="header-right">
+        <button class="notif-btn"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+        <div class="user-badge">
+          <div class="user-avatar"><i class="fas fa-user"></i></div>
+          <span>John Doe</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-content">
+      <h2 class="page-title">My Registrations</h2>
+      <div class="table-wrapper">
+        <table class="reg-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Program/Course</th>
+              <th>Academic Year</th>
+              <th>Status</th>
+              <th>Date Registered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>B.Sc. Computer Science</td>
+              <td>2024/2025</td>
+              <td><span class="status-badge approved">Approved</span></td>
+              <td>May 10, 2024</td>
+              <td><button class="action-btn view"><i class="fas fa-eye"></i></button></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>B.Sc. Information Technology</td>
+              <td>2023/2024</td>
+              <td><span class="status-badge pending">Pending</span></td>
+              <td>Jan 15, 2024</td>
+              <td><button class="action-btn view"><i class="fas fa-eye"></i></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
